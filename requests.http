@@ -1,0 +1,30 @@
+### Create product
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "sku": "CAN-002",
+  "pname": "Red pen",
+  "cost_price": 1,
+  "sell_price": 3
+}
+
+### Listar
+GET http://localhost:3000/products
+
+### Buscar um
+GET http://localhost:3000/products/4
+
+### Atualizar
+PUT http://localhost:3000/products/4
+Content-Type: application/json
+
+{
+  "sku": "CAN-001",
+  "pname": "Blue Pen",
+  "cost_price": 1.8,
+  "sell_price": 3.5
+}
+
+### Desativar
+DELETE http://localhost:3000/products/4
