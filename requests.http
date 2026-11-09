@@ -28,3 +28,26 @@ Content-Type: application/json
 
 ### Desativar
 DELETE http://localhost:3000/products/4
+
+### PMOVE ###
+
+### Entrada
+POST http://localhost:3000/pmove
+Content-Type: application/json
+
+{ "product_id": 5, "mtype": "IN", "amount": 100 }
+
+### Saída
+POST http://localhost:3000/pmove
+Content-Type: application/json
+
+{ "product_id": 5, "mtype": "OUT", "amount": 30 }
+
+### Saída maior que o saldo (esperado: 409)
+POST http://localhost:3000/pmove
+Content-Type: application/json
+
+{ "product_id": 4, "mtype": "OUT", "amount": 9999 }
+
+### Histórico
+GET http://localhost:3000/pmove?product_id=4

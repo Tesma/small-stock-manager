@@ -9,6 +9,7 @@ app.use(express.json());
 app.get('/', (req, res) => { res.json({ msg: 'API is working...'}) });
 
 app.use('/products', require('./routes/products.js'));
+app.use('/pmove', require('./routes/pmove.js'))
 
 //db health test
 const pool = require('./db')
